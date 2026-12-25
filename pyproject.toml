@@ -1,0 +1,11 @@
+[project]
+name = "silo-mcp"
+version = "0.1.0"
+description = "MCP integration for Silo issue reporting and administration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=3.1.0,<4",
+    "python-dotenv>=1.2.2,<2",
+    "requests>=2.32.5,<3",
+]

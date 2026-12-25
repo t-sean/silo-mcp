@@ -30,6 +30,27 @@ to an untrusted network without appropriate access controls. Supply the
 environment to the MCP process through your client or deployment's secret
 management.
 
+## Container
+
+Pushes to `main` build and publish `ghcr.io/t-sean/silo-mcp:latest` and a
+timestamped `0.1.<timestamp>` tag, matching the other media MCP repositories.
+The workflow needs GitHub Actions enabled and `packages: write` permission for
+its `GITHUB_TOKEN`. If a package already exists, the repository must have
+permission to publish it. Package visibility and pull access are managed in
+GHCR; private images require an authenticated pull.
+
+After an image has been published, run it with a local environment file:
+
+```sh
+docker run --rm --env-file .env -p 127.0.0.1:8787:8787 ghcr.io/t-sean/silo-mcp:latest
+```
+
+In the container `MCP_HOST` defaults to `0.0.0.0`, allowing the port mapping
+to reach the server; the command binds the host port only to localhost. Do not
+override `MCP_HOST` to `localhost` when accessing it through a port mapping.
+Keep the `.env` file private and out of the image. If `MCP_PORT` is changed,
+adjust both container and host ports in the mapping.
+
 ## Issue tools
 
 Reporter tools provide feature status, list/get/create reports, comments,
